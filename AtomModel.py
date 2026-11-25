@@ -1,0 +1,259 @@
+import pygame
+import math
+import time
+import random
+import tkinter
+import os
+from pynput import keyboard
+from pathlib import Path
+
+start = time.perf_counter()
+
+# ---------------atom model---------------
+
+model = tkinter.Tk()
+model.title("hey look its Hg-202")
+model.geometry(f"750x500+{int(model.winfo_screenwidth() / 2 - 375)}+{int(model.winfo_screenheight() / 2 - 250)}")
+model.config(bg="black")
+model.resizable(False, False)
+
+frame = tkinter.Frame(model, width=750, height=500, bg="black")
+frame.pack()
+
+model.update()
+
+os.environ['SDL_WINDOWID'] = str(frame.winfo_id())
+
+screen = pygame.display.set_mode((750, 500))
+running = True
+
+particles = []
+
+for i in range(80):
+    particles.append("proton")
+
+for i in range(122):
+    particles.append("neutron")
+
+particlepos = []
+
+for i in range(202):
+    particlepos.append((math.cos(random.uniform(0, 2 * math.pi)) * random.uniform(0, 17) + 375, math.sin(random.uniform(0, 2 * math.pi)) * random.uniform(0, 17) + 250))
+
+random.shuffle(particles)
+
+def loop():
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    screen.fill((0, 0, 0))
+
+    for i in range(len(particles)):
+        if particles[i] == "proton":
+            pygame.draw.circle(screen, (255, 50, 100), (particlepos[i][0] + (math.cos(time.perf_counter() - start) * -5), particlepos[i][1] + (math.sin(time.perf_counter() - start) * 10)), 7.5)
+        elif particles[i] == "neutron":
+            pygame.draw.circle(screen, (75, 100, 255), (particlepos[i][0] + (math.cos(time.perf_counter() - start) * -5), particlepos[i][1] + (math.sin(time.perf_counter() - start) * 10)), 7.5)
+    
+    for i in range(2):
+        electron = pygame.Rect(50, 50, 10, 10)
+        
+        electron.x = ((math.cos(((time.perf_counter() - start) * 0.5) + ((2 * math.pi) / 2) * (i - 1)) * 75) + 375)
+        electron.y = ((math.sin(((time.perf_counter() - start) * 0.5) + ((2 * math.pi) / 2) * (i - 1)) * 37.5) + 250)
+    
+        pygame.draw.circle(screen, (125, 175, 255), (electron.x, electron.y), 2.5)
+
+    for i in range(8):
+        electron = pygame.Rect(50, 50, 10, 10)
+        
+        electron.x = ((math.cos(((time.perf_counter() - start) * 0.75) + ((2 * math.pi) / 8) * (i - 1)) * 125) + 375)
+        electron.y = ((math.sin(((time.perf_counter() - start) * 0.75) + ((2 * math.pi) / 8) * (i - 1)) * 62.5) + 250)
+    
+        pygame.draw.circle(screen, (125, 175, 255), (electron.x, electron.y), 2.5)
+
+    for i in range(18):
+        electron = pygame.Rect(50, 50, 10, 10)
+        
+        electron.x = ((math.cos(((time.perf_counter() - start) * 1) + ((2 * math.pi) / 18) * (i - 1)) * 175) + 375)
+        electron.y = ((math.sin(((time.perf_counter() - start) * 1) + ((2 * math.pi) / 18) * (i - 1)) * 87.5) + 250)
+    
+        pygame.draw.circle(screen, (125, 175, 255), (electron.x, electron.y), 2.5)
+
+    for i in range(32):
+        electron = pygame.Rect(50, 50, 10, 10)
+        
+        electron.x = ((math.cos(((time.perf_counter() - start) * 1.25) + ((2 * math.pi) / 32) * (i - 1)) * 225) + 375)
+        electron.y = ((math.sin(((time.perf_counter() - start) * 1.25) + ((2 * math.pi) / 32) * (i - 1)) * 112.5) + 250)
+    
+        pygame.draw.circle(screen, (125, 175, 255), (electron.x, electron.y), 2.5)
+
+    for i in range(18):
+        electron = pygame.Rect(50, 50, 10, 10)
+        
+        electron.x = ((math.cos(((time.perf_counter() - start) * 1.5) + ((2 * math.pi) / 18) * (i - 1)) * 275) + 375)
+        electron.y = ((math.sin(((time.perf_counter() - start) * 1.5) + ((2 * math.pi) / 18) * (i - 1)) * 137.5) + 250)
+    
+        pygame.draw.circle(screen, (125, 175, 255), (electron.x, electron.y), 2.5)
+
+    for i in range(2):
+        electron = pygame.Rect(50, 50, 10, 10)
+        
+        electron.x = ((math.cos(((time.perf_counter() - start) * 1.75) + ((2 * math.pi) / 2) * (i - 1)) * 325) + 375)
+        electron.y = ((math.sin(((time.perf_counter() - start) * 1.75) + ((2 * math.pi) / 2) * (i - 1)) * 162.5) + 250)
+    
+        pygame.draw.circle(screen, (125, 175, 255), (electron.x, electron.y), 2.5)
+
+    pygame.display.flip()
+
+    model.after(10, loop)
+
+# ---------------element tile---------------
+
+def tile():
+    
+    element = tkinter.Toplevel(model)
+    element.title("yummiest element 2016")
+    element.geometry(f"250x250+{int(element.winfo_screenwidth() / 2 - 750)}+{int(element.winfo_screenheight() / 2 - 125)}")
+    element.config(bg="black")
+    element.resizable(False, False)
+
+    Hg = tkinter.Label(element, text=f"Hg")
+    Hg.place(relx=0.5, rely=0.5, anchor="center")
+    Hg.config(fg="white", bg="black", font=("Consolas", 75))
+
+    Mercury = tkinter.Label(element, text=f"Mercury")
+    Mercury.place(relx=0.5, rely=0.85, anchor="center")
+    Mercury.config(fg="white", bg="black", font=("Consolas", 20))
+
+    AtomicNumber = tkinter.Label(element, text=f"80")
+    AtomicNumber.place(relx=0.025, rely=0.025, anchor="nw")
+    AtomicNumber.config(fg="white", bg="black", font=("Consolas", 25))
+
+    MassNumber = tkinter.Label(element, text=f"200.59")
+    MassNumber.place(relx=0.975, rely=0.025, anchor="ne")
+    MassNumber.config(fg="white", bg="black", font=("Consolas", 25))
+
+# ---------------jeff the killar---------------
+
+def jeff():
+    
+    jeff = tkinter.Toplevel(model)
+    jeff.title("scary")
+    jeff.geometry(f"250x250+{int(jeff.winfo_screenwidth() / 2 - 750)}+{int(jeff.winfo_screenheight() / 2 - 125)}")
+    jeff.config(bg="black")
+    jeff.resizable(False, False)
+
+    scawy = tkinter.PhotoImage(file="jeffthekillar.png")
+
+    guh = tkinter.Label(jeff, image=scawy)
+    guh.place(relx=0.5, rely=0.5, anchor="center")
+
+# ---------------presentation---------------
+
+text = [""]
+
+presentation = tkinter.Toplevel(model)
+presentation.title("info")
+presentation.geometry(f"375x500+{int(presentation.winfo_screenwidth() / 2 + 500)}+{int(presentation.winfo_screenheight() / 2 - 250)}")
+presentation.config(bg="black")
+presentation.resizable(False, False)
+
+properties = tkinter.Label(presentation, text=f"Properties")
+properties.place(relx=0, rely=0, anchor="nw")
+properties.config(fg="white", bg="black", font=("Consolas", 15))
+
+practicality = tkinter.Label(presentation, text=f"Practicality")
+practicality.place(relx=0, rely=0.05, anchor="nw")
+practicality.config(fg="white", bg="black", font=("Consolas", 15))
+
+history = tkinter.Label(presentation, text=f"History")
+history.place(relx=0, rely=0.1, anchor="nw")
+history.config(fg="white", bg="black", font=("Consolas", 15))
+
+miscellaneous = tkinter.Label(presentation, text=f"Miscellaneous")
+miscellaneous.place(relx=0, rely=0.15, anchor="nw")
+miscellaneous.config(fg="white", bg="black", font=("Consolas", 15))
+
+thescary = tkinter.Label(presentation, text=f"The_Scary")
+thescary.place(relx=0, rely=0.2, anchor="nw")
+thescary.config(fg="white", bg="black", font=("Consolas", 15))
+
+pointer = tkinter.Label(presentation, text=f"<")
+pointer.place(relx=0.5, rely=0, anchor="ne")
+pointer.config(fg="white", bg="black", font=("Consolas", 15))
+
+thething = tkinter.Label(presentation)
+
+articles = [properties, practicality, history, miscellaneous, thescary]
+article = articles[0]
+
+def maneuver(key):
+
+    global article
+    index = articles.index(article)
+
+    if key == keyboard.Key.up:
+        if index > 0:
+            article = articles[index - 1]
+    if key == keyboard.Key.down:
+        if index < len(articles) - 1:
+            article = articles[index + 1]
+
+    pointer.place(relx=0.5, rely=article.winfo_y() / presentation.winfo_height(), anchor="ne")
+
+    if key == keyboard.Key.enter:
+
+        for i in articles:
+            i.config(fg="black")
+
+        pointer.config(fg="black")
+        
+        thething.place(relx=0, rely=0, anchor="nw")
+        thething.config(fg="white", bg="black", font=("Consolas", 15))
+        """
+        backward = tkinter.Label(presentation, text="<")
+        backward.place(relx=0.02, rely=1, anchor="sw")
+        backward.config(fg="white", bg="black", font=("Consolas", 25))
+        """
+        forward = tkinter.Label(presentation, text=">")
+        forward.place(relx=0.98, rely=1, anchor="se")
+        forward.config(fg="white", bg="black", font=("Consolas", 25))
+
+        global text
+
+        if article == properties:
+            text = ["test a", "test b", "test c"]
+            tile()
+
+        if article == practicality:
+            text = ["test a", "test b", "test c"]
+
+        if article == history:
+            text = ["test a", "test b", "test c"]
+
+        if article == miscellaneous:
+            text = ["test a", "test b", "test c"]
+
+        if article == thescary:
+            text = ["jeff the killar"]
+            jeff()
+
+        thething.config(text=f"{text[0]}")
+
+    if key == keyboard.Key.right:
+        if text[0] != "" and len(text) > 1:
+            text.pop(0)
+            thething.config(text=f"{text[0]}")
+        else:
+            thething.place_forget()
+            for i in articles:
+                i.config(fg="white")
+                pointer.config(fg="white")
+            text = [""]
+
+# ---------------start stuff---------------
+
+keyboard.Listener(on_press=maneuver).start()
+loop()
+model.mainloop()
