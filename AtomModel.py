@@ -192,6 +192,7 @@ pointer.place(relx=0.625, rely=0, anchor="ne")
 pointer.config(fg="white", bg="black", font=("Consolas", 15))
 
 thething = tkinter.Label(presentation)
+forward = tkinter.Label(presentation)
 
 articles = [properties, historyandusage, miscellaneous, thescary]
 article = articles[0]
@@ -220,9 +221,8 @@ def maneuver(key):
         thething.place(relx=0, rely=0, anchor="nw")
         thething.config(fg="white", bg="black", font=("Consolas", 15), wraplength=presentation.winfo_width(), justify="left")
 
-        forward = tkinter.Label(presentation, text=">")
         forward.place(relx=0.98, rely=1, anchor="se")
-        forward.config(fg="white", bg="black", font=("Consolas", 25))
+        forward.config(fg="white", bg="black", font=("Consolas", 25), text=">")
 
         global text
 
@@ -260,6 +260,7 @@ def maneuver(key):
         else:
             hideimage()
             thething.place_forget()
+            forward.place_forget()
             for i in articles:
                 i.config(fg="white")
                 pointer.config(fg="white")
