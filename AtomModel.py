@@ -195,9 +195,12 @@ forward = tkinter.Label(presentation)
 articles = [properties, historyandusage, miscellaneous, thescary]
 article = articles[0]
 
+inarticle = False
+
 def maneuver(key):
 
     global article
+    global inarticle
     index = articles.index(article)
 
     if key == keyboard.Key.up:
@@ -209,7 +212,8 @@ def maneuver(key):
 
     pointer.place(relx=0.625, rely=article.winfo_y() / presentation.winfo_height(), anchor="ne")
 
-    if key == keyboard.Key.enter:
+    if key == keyboard.Key.enter and not inarticle:
+        inarticle = True
 
         for i in articles:
             i.config(fg="black")
@@ -256,6 +260,7 @@ def maneuver(key):
             text.pop(0)
             thething.config(text=f"{text[0]}")
         else:
+            inarticle = False
             hideimage()
             thething.place_forget()
             forward.place_forget()
