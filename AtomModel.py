@@ -110,45 +110,41 @@ def loop():
 
 # ---------------element tile---------------
 
-def tile():
-    
-    element = tkinter.Toplevel(model)
-    element.title("yummiest element 2016")
-    element.geometry(f"250x250+{int(element.winfo_screenwidth() / 2 - 750)}+{int(element.winfo_screenheight() / 2 - 125)}")
-    element.config(bg="black")
-    element.resizable(False, False)
+element = tkinter.Toplevel(model)
+element.title("yummiest element 2016")
+element.geometry(f"250x250+{int(element.winfo_screenwidth() / 2 - 750)}+{int(element.winfo_screenheight() / 2 - 125)}")
+element.config(bg="black")
+element.resizable(False, False)
 
-    Hg = tkinter.Label(element, text=f"Hg")
-    Hg.place(relx=0.5, rely=0.5, anchor="center")
-    Hg.config(fg="white", bg="black", font=("Consolas", 75))
+Hg = tkinter.Label(element, text=f"Hg")
+Hg.place(relx=0.5, rely=0.5, anchor="center")
+Hg.config(fg="white", bg="black", font=("Consolas", 75))
 
-    Mercury = tkinter.Label(element, text=f"Mercury")
-    Mercury.place(relx=0.5, rely=0.85, anchor="center")
-    Mercury.config(fg="white", bg="black", font=("Consolas", 20))
+Mercury = tkinter.Label(element, text=f"Mercury")
+Mercury.place(relx=0.5, rely=0.85, anchor="center")
+Mercury.config(fg="white", bg="black", font=("Consolas", 20))
 
-    AtomicNumber = tkinter.Label(element, text=f"80")
-    AtomicNumber.place(relx=0.025, rely=0.025, anchor="nw")
-    AtomicNumber.config(fg="white", bg="black", font=("Consolas", 25))
+AtomicNumber = tkinter.Label(element, text=f"80")
+AtomicNumber.place(relx=0.025, rely=0.025, anchor="nw")
+AtomicNumber.config(fg="white", bg="black", font=("Consolas", 25))
 
-    MassNumber = tkinter.Label(element, text=f"200.59")
-    MassNumber.place(relx=0.975, rely=0.025, anchor="ne")
-    MassNumber.config(fg="white", bg="black", font=("Consolas", 25))
+MassNumber = tkinter.Label(element, text=f"200.59")
+MassNumber.place(relx=0.975, rely=0.025, anchor="ne")
+MassNumber.config(fg="white", bg="black", font=("Consolas", 25))
 
 # ---------------display an image---------------
 
-def showimage(imagetoshow):
-    
-    window = tkinter.Toplevel(model)
-    window.title("scary")
-    window.geometry(f"250x250+{int(window.winfo_screenwidth() / 2 - 750)}+{int(window.winfo_screenheight() / 2 - 125)}")
-    window.config(bg="black")
-    window.resizable(False, False)
+def showimage(imagetoshow, txt, window):
 
-    img = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow)
+    img = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow).subsample(2, 2)
 
     guh = tkinter.Label(window, image=img)
     guh.image = img
-    guh.pack()
+    guh.place(relx=0.5, rely=0.875, anchor="s")
+
+    caption = tkinter.Label(window, text=f"{txt}")
+    caption.place(relx=0.5, rely=0.9, anchor="n")
+    caption.config(fg="white", bg="black", font=("Consolas", 12))
 
 # ---------------presentation---------------
 
@@ -207,12 +203,8 @@ def maneuver(key):
         pointer.config(fg="black")
         
         thething.place(relx=0, rely=0, anchor="nw")
-        thething.config(fg="white", bg="black", font=("Consolas", 15))
-        """
-        backward = tkinter.Label(presentation, text="<")
-        backward.place(relx=0.02, rely=1, anchor="sw")
-        backward.config(fg="white", bg="black", font=("Consolas", 25))
-        """
+        thething.config(fg="white", bg="black", font=("Consolas", 15), wraplength=presentation.winfo_width(), justify="left")
+
         forward = tkinter.Label(presentation, text=">")
         forward.place(relx=0.98, rely=1, anchor="se")
         forward.config(fg="white", bg="black", font=("Consolas", 25))
@@ -221,11 +213,10 @@ def maneuver(key):
 
         if article == properties:
             text = [
-                "test a", 
-                "test b", 
-                "test c"
+                "Properties_1 — Mercury (Hg), also known as quicksilver, is atomic number 80 on the periodic table. It is a transition metal in the 12th group and the 6th period. It has 80 electrons, 2 valence electrons, and 6 electron shells. Mercury is considered a heavy metal, having an atomic mass of 200.59 amu.", 
+                "Properties_2 — Mercury has a melting point of -38.83°C (−37.89 °F) and a boiling point of 356.73 °C (674.11 °F). It is the only metal that is a liquid at standard temperature and pressure. Mercury is reflectant with silvery coloration. Exposure to the element is toxic to humans.", 
+                "Properties_3 — Mercury’s most common form in nature is in cinnabar (mercuric sulfide). Hg-202, the isotope displayed in the model, is mercury’s most common isotope."
             ]
-            tile()
 
         if article == historyandusage:
             text = [
@@ -243,7 +234,7 @@ def maneuver(key):
 
         if article == thescary:
             text = ["jeff the killar"]
-            showimage("jeffthekillar.png")
+            showimage("jeffthekillar.png", "jeff the uhh jeff the duhh", presentation)
 
         thething.config(text=f"{text[0]}")
 
