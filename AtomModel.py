@@ -132,7 +132,7 @@ MassNumber = tkinter.Label(element, text=f"200.59")
 MassNumber.place(relx=0.975, rely=0.025, anchor="ne")
 MassNumber.config(fg="white", bg="black", font=("Consolas", 25))
 
-# ---------------display an image---------------
+# ---------------presentation---------------
 
 guh = None
 caption = None
@@ -160,8 +160,6 @@ def hideimage():
     if caption is not None:
         caption.place_forget()
         caption = None
-
-# ---------------presentation---------------
 
 text = [""]
 
