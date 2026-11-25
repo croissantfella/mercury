@@ -12,11 +12,11 @@ venv/
 env/
 ENV/
 
-# Environment variables / secrets
+# Secrets / environment variables
 .env
 .env.*
 
-# IDE / OS
+# IDE and system files
 .vscode/
 .idea/
 .DS_Store
