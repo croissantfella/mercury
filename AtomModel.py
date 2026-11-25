@@ -134,20 +134,21 @@ def tile():
     MassNumber.place(relx=0.975, rely=0.025, anchor="ne")
     MassNumber.config(fg="white", bg="black", font=("Consolas", 25))
 
-# ---------------jeff the killar---------------
+# ---------------display an image---------------
 
-def jeff():
+def showimage(imagetoshow):
     
-    jeff = tkinter.Toplevel(model)
-    jeff.title("scary")
-    jeff.geometry(f"250x250+{int(jeff.winfo_screenwidth() / 2 - 750)}+{int(jeff.winfo_screenheight() / 2 - 125)}")
-    jeff.config(bg="black")
-    jeff.resizable(False, False)
+    window = tkinter.Toplevel(model)
+    window.title("scary")
+    window.geometry(f"250x250+{int(window.winfo_screenwidth() / 2 - 750)}+{int(window.winfo_screenheight() / 2 - 125)}")
+    window.config(bg="black")
+    window.resizable(False, False)
 
-    scawy = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / "jeffthekillar.png")
+    scawy = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow)
 
-    guh = tkinter.Label(jeff, image=scawy)
-    guh.place(relx=0.5, rely=0.5, anchor="center")
+    guh = tkinter.Label(window, image=scawy)
+    guh.image = scawy
+    guh.pack()
 
 # ---------------presentation---------------
 
@@ -230,7 +231,7 @@ def maneuver(key):
 
         if article == thescary:
             text = ["jeff the killar"]
-            jeff()
+            showimage("jeffthekillar.png")
 
         thething.config(text=f"{text[0]}")
 
