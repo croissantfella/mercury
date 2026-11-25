@@ -136,9 +136,14 @@ MassNumber.config(fg="white", bg="black", font=("Consolas", 25))
 
 guh = None
 caption = None
+isdisplayed = False
 
 def showimage(imagetoshow, txt, window):
-    global guh, caption
+    global guh, caption, isdisplayed
+
+    hideimage()
+
+    isdisplayed = True
 
     img = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow).subsample(2, 2)
 
@@ -151,7 +156,9 @@ def showimage(imagetoshow, txt, window):
     caption.config(fg="white", bg="black", font=("Consolas", 12))
 
 def hideimage():
-    global guh, caption
+    global guh, caption, isdisplayed
+
+    isdisplayed = False
 
     if guh is not None:
         guh.place_forget()
@@ -199,8 +206,7 @@ inarticle = False
 
 def maneuver(key):
 
-    global article
-    global inarticle
+    global article, inarticle, isdisplayed, text
     index = articles.index(article)
 
     if key == keyboard.Key.up:
@@ -226,12 +232,10 @@ def maneuver(key):
         forward.place(relx=0.98, rely=1, anchor="se")
         forward.config(fg="white", bg="black", font=("Consolas", 25), text=">")
 
-        global text
-
         if article == properties:
             text = [
-                "Properties_1 — Mercury (Hg), also known as quicksilver, is atomic number 80 on the periodic table. It is a transition metal in the 12th group and the 6th period. It has 80 electrons, 2 valence electrons, and 6 electron shells. Mercury is considered a heavy metal, having an atomic mass of 200.59 amu.", 
-                "Properties_2 — Mercury has a melting point of -38.83°C (−37.89°F) and a boiling point of 356.73°C (674.11°F). It is the only metal that is a liquid at standard temperature and pressure. Mercury is reflectant with silvery coloration. Exposure to the element is toxic to humans.", 
+                "Properties_1 — Mercury (Hg), also known as quicksilver, is atomic number 80 on the periodic table. It is a transition metal in the 12th group and the 6th period. It has 80 electrons, 2 valence electrons, and 6 electron shells. Mercury is considered a heavy metal, having an atomic mass of 200.59 amu. Mercury has a melting point of -38.83°C (−37.89°F) and a boiling point of 356.73°C (674.11°F). Exposure to the element is toxic to humans.", 
+                "Properties_2 — Mercury is the only metal that is a liquid at standard temperature and pressure. The element is reflectant with silvery coloration.", 
                 "Properties_3 — Mercury’s most common form in nature is in cinnabar (mercuric sulfide). Hg-202, the isotope displayed in the model, is mercury’s most common isotope."
             ]
 
@@ -259,6 +263,13 @@ def maneuver(key):
         if text[0] != "" and len(text) > 1:
             text.pop(0)
             thething.config(text=f"{text[0]}")
+
+            if isdisplayed:
+                hideimage()
+            if "Properties_2" in text[0]:
+                showimage("thegoodstuff.png", "Liquid mercury", presentation)
+            if "Properties_3" in text[0]:
+                showimage("cinnabon.png", "Cinnabar", presentation)
         else:
             inarticle = False
             hideimage()
