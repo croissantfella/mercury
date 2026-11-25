@@ -134,7 +134,11 @@ MassNumber.config(fg="white", bg="black", font=("Consolas", 25))
 
 # ---------------display an image---------------
 
+guh = None
+caption = None
+
 def showimage(imagetoshow, txt, window):
+    global guh, caption
 
     img = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow).subsample(2, 2)
 
@@ -145,6 +149,17 @@ def showimage(imagetoshow, txt, window):
     caption = tkinter.Label(window, text=f"{txt}")
     caption.place(relx=0.5, rely=0.9, anchor="n")
     caption.config(fg="white", bg="black", font=("Consolas", 12))
+
+def hideimage():
+    global guh, caption
+
+    if guh is not None:
+        guh.place_forget()
+        guh = None
+        
+    if caption is not None:
+        caption.place_forget()
+        caption = None
 
 # ---------------presentation---------------
 
@@ -243,6 +258,7 @@ def maneuver(key):
             text.pop(0)
             thething.config(text=f"{text[0]}")
         else:
+            hideimage()
             thething.place_forget()
             for i in articles:
                 i.config(fg="white")
