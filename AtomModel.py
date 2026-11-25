@@ -144,7 +144,7 @@ def jeff():
     jeff.config(bg="black")
     jeff.resizable(False, False)
 
-    scawy = tkinter.PhotoImage(file="jeffthekillar.png")
+    scawy = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / "jeffthekillar.png")
 
     guh = tkinter.Label(jeff, image=scawy)
     guh.place(relx=0.5, rely=0.5, anchor="center")
@@ -163,29 +163,25 @@ properties = tkinter.Label(presentation, text=f"Properties")
 properties.place(relx=0, rely=0, anchor="nw")
 properties.config(fg="white", bg="black", font=("Consolas", 15))
 
-practicality = tkinter.Label(presentation, text=f"Practicality")
-practicality.place(relx=0, rely=0.05, anchor="nw")
-practicality.config(fg="white", bg="black", font=("Consolas", 15))
-
-history = tkinter.Label(presentation, text=f"History")
-history.place(relx=0, rely=0.1, anchor="nw")
-history.config(fg="white", bg="black", font=("Consolas", 15))
+historyandusage = tkinter.Label(presentation, text=f"History_And_Usage")
+historyandusage.place(relx=0, rely=0.05, anchor="nw")
+historyandusage.config(fg="white", bg="black", font=("Consolas", 15))
 
 miscellaneous = tkinter.Label(presentation, text=f"Miscellaneous")
-miscellaneous.place(relx=0, rely=0.15, anchor="nw")
+miscellaneous.place(relx=0, rely=0.1, anchor="nw")
 miscellaneous.config(fg="white", bg="black", font=("Consolas", 15))
 
 thescary = tkinter.Label(presentation, text=f"The_Scary")
-thescary.place(relx=0, rely=0.2, anchor="nw")
+thescary.place(relx=0, rely=0.15, anchor="nw")
 thescary.config(fg="white", bg="black", font=("Consolas", 15))
 
 pointer = tkinter.Label(presentation, text=f"<")
-pointer.place(relx=0.5, rely=0, anchor="ne")
+pointer.place(relx=0.625, rely=0, anchor="ne")
 pointer.config(fg="white", bg="black", font=("Consolas", 15))
 
 thething = tkinter.Label(presentation)
 
-articles = [properties, practicality, history, miscellaneous, thescary]
+articles = [properties, historyandusage, miscellaneous, thescary]
 article = articles[0]
 
 def maneuver(key):
@@ -200,7 +196,7 @@ def maneuver(key):
         if index < len(articles) - 1:
             article = articles[index + 1]
 
-    pointer.place(relx=0.5, rely=article.winfo_y() / presentation.winfo_height(), anchor="ne")
+    pointer.place(relx=0.625, rely=article.winfo_y() / presentation.winfo_height(), anchor="ne")
 
     if key == keyboard.Key.enter:
 
@@ -226,10 +222,7 @@ def maneuver(key):
             text = ["test a", "test b", "test c"]
             tile()
 
-        if article == practicality:
-            text = ["test a", "test b", "test c"]
-
-        if article == history:
+        if article == historyandusage:
             text = ["test a", "test b", "test c"]
 
         if article == miscellaneous:
