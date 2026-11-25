@@ -144,10 +144,10 @@ def showimage(imagetoshow):
     window.config(bg="black")
     window.resizable(False, False)
 
-    scawy = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow)
+    img = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow)
 
-    guh = tkinter.Label(window, image=scawy)
-    guh.image = scawy
+    guh = tkinter.Label(window, image=img)
+    guh.image = img
     guh.pack()
 
 # ---------------presentation---------------
@@ -220,14 +220,26 @@ def maneuver(key):
         global text
 
         if article == properties:
-            text = ["test a", "test b", "test c"]
+            text = [
+                "test a", 
+                "test b", 
+                "test c"
+            ]
             tile()
 
         if article == historyandusage:
-            text = ["test a", "test b", "test c"]
+            text = [
+                "test a", 
+                "test b", 
+                "test c"
+            ]
 
         if article == miscellaneous:
-            text = ["test a", "test b", "test c"]
+            text = [
+                "test a", 
+                "test b", 
+                "test c"
+            ]
 
         if article == thescary:
             text = ["jeff the killar"]
