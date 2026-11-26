@@ -236,10 +236,14 @@ def maneuver(key):
 
         if article == historyandusage:
             text = [
-                "History_And_Usage_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, the element has been used in technology, medicine, alchemy, and several other fields. However, as mercury's toxicity became more apparent and we learned that not everything is meant to go in your mouth, its usage became less common.", 
+                "History_And_Usage_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, mercury has been used in technology, medicine, alchemy, and several other fields. However, as mercury's toxicity became more apparent and we learned that not everything is meant to go in your mouth, its usage became less common.", 
                 "History_And_Usage_2 — In ancient China, mercury was used for medicinal purposes and was not only thought to have general health benefits, but also to prolong life.",
                 "History_And_Usage_3 — One of the most well known examples of mercury's medicinal use was when the first emperor of China, Qin Shi Huang Di, was administered a mixture of mercury and powdered jade intended as an elixir of immortality.",
-                "History_And_Usage_4 — Surprisingly, toxic metal with rocks in it is not actually a delicious potion and the emperor was killed by ingesting the mixture. It turns out you're not supposed to drink mercury. At least, that's what doctors say. And what do they know? Things? Yes?"
+                "History_And_Usage_4 — Surprisingly, toxic metal with rocks in it is not actually a delicious potion and the emperor was killed by ingesting the mixture. It turns out you're not supposed to drink mercury. At least, that's what doctors say. And what do they know? Things? Yes?",
+                "History_And_Usage_5 — Chrysopoeia is alchemical the transmutation of yucky metals like iron into cool metals like gold. Such an act was the goal of many alchemists.",
+                "History_And_Usage_6 — Alchemists commonly believed that mercury was the material from which all other metals originated and that, by altering the amount and quality of sulfur that a sample of it contained, any metal could be produced.",
+                "History_And_Usage_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar.",
+                "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment for ointments and cosmetics (lie)."
             ]
 
         if article == miscellaneous:
@@ -269,6 +273,10 @@ def maneuver(key):
                 showimage("qinshihuangdi.png", "Mercury #1 Fan 210 BC", presentation, 0.825)
             if "History_And_Usage_4" in text[0]:
                 showimage("doctorhealth.png", "Supposed \"Smart Guy\"", presentation, 0.875)
+            if "History_And_Usage_6" in text[0]:
+                showimage("symbol.png", "The alchemical symbol for mercury", presentation, 0.825)
+            if "History_And_Usage_7" in text[0]:
+                showimage("lacquerbox.png", "A lacquer box colored with vermilion", presentation, 0.775)
         else:
             inarticle = False
             hideimage()
