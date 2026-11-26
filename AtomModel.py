@@ -243,7 +243,8 @@ def maneuver(key):
                 "History_And_Usage_5 — Chrysopoeia is alchemical the transmutation of yucky metals like iron into cool metals like gold. Such an act was the goal of many alchemists.",
                 "History_And_Usage_6 — Alchemists commonly believed that mercury was the material from which all other metals originated and that, by altering the amount and quality of sulfur that a sample of it contained, any metal could be produced.",
                 "History_And_Usage_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar.",
-                "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment for ointments and cosmetics (lie)."
+                "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics.",
+                "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics. (lie)"
             ]
 
         if article == miscellaneous:
