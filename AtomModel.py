@@ -137,19 +137,19 @@ MassNumber.config(fg="white", bg="black", font=("Consolas", 25))
 guh = None
 caption = None
 
-def showimage(imagetoshow, txt, window):
+def showimage(imagetoshow, txt, window, y):
     global guh, caption
 
     hideimage()
 
-    img = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow).subsample(2, 2)
+    img = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow).subsample(3, 3)
 
     guh = tkinter.Label(window, image=img)
     guh.image = img
-    guh.place(relx=0.5, rely=0.875, anchor="s")
+    guh.place(relx=0.5, rely=y, anchor="s")
 
     caption = tkinter.Label(window, text=f"{txt}")
-    caption.place(relx=0.5, rely=0.9, anchor="n")
+    caption.place(relx=0.5, rely=y + 0.025, anchor="n")
     caption.config(fg="white", bg="black", font=("Consolas", 12))
 
 def hideimage():
@@ -229,28 +229,29 @@ def maneuver(key):
 
         if article == properties:
             text = [
-                "Properties_1 — Mercury (Hg), also known as quicksilver, is atomic number 80 on the periodic table. It is a transition metal in the 12th group and the 6th period. It has 80 electrons, 2 valence electrons, and 6 electron shells. Mercury is considered a heavy metal, having an atomic mass of 200.59 amu. Mercury has a melting point of -38.83°C (-37.89°F) and a boiling point of 356.73°C (674.11°F). Exposure to the element is toxic to humans.", 
+                "Properties_1 — Mercury, also known as quicksilver, is atomic number 80 on the periodic table. It is a transition metal in the 12th group and the 6th period. It has 80 electrons, 2 valence electrons, and 6 electron shells. Mercury is considered a heavy metal, having an atomic mass of 200.59 amu. Mercury has a melting point of -38.83°C (-37.89°F) and a boiling point of 356.73°C (674.11°F). Exposure to the element is toxic to humans.", 
                 "Properties_2 — Mercury is the only metal that is a liquid at standard temperature and pressure. The element is reflectant with silvery coloration.", 
                 "Properties_3 — Mercury's in nature is most commonly found in cinnabar (mercuric sulfide). Hg-202, the isotope displayed in the model, is mercury's most common isotope."
             ]
 
         if article == historyandusage:
             text = [
-                "test a", 
-                "test b", 
-                "test c"
+                "History_And_Usage_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, the element has been used in technology, medicine, alchemy, and several other fields. However, as mercury's toxicity became more apparent and we learned that not everything is meant to go in your mouth, its usage became less common.", 
+                "History_And_Usage_2 — In ancient China, mercury was used for medicinal purposes and was not only thought to have general health benefits, but also to prolong life.",
+                "History_And_Usage_3 — One of the most well known examples of mercury's medicinal use was when the first emperor of China, Qin Shi Huang Di, was administered a mixture of mercury and powdered jade intended as an elixir of immortality.",
+                "History_And_Usage_4 — Surprisingly, toxic metal with rocks in it is not actually a delicious potion and the emperor was killed by ingesting the mixture. It turns out you're not supposed to drink mercury. At least, that's what doctors say. And what do they know? Things? Yes?"
             ]
 
         if article == miscellaneous:
             text = [
-                "test a", 
-                "test b", 
-                "test c"
+                "Miscellaneous_1 — ", 
+                "Miscellaneous_2 — ", 
+                "Miscellaneous_3 — "
             ]
 
         if article == thescary:
             text = ["The_Scary_1 — jeff the killar"]
-            showimage("jeffthekillar.png", "jeff the uhh jeff the duhh", presentation)
+            showimage("jeffthekillar.png", "jeff the uhh jeff the duhh", presentation, 0.7)
 
         thething.config(text=f"{text[0]}")
 
@@ -261,9 +262,13 @@ def maneuver(key):
             thething.config(text=f"{text[0]}")
 
             if "Properties_2" in text[0]:
-                showimage("thegoodstuff.png", "Liquid mercury", presentation)
+                showimage("thegoodstuff.png", "Liquid mercury", presentation, 0.8)
             if "Properties_3" in text[0]:
-                showimage("cinnabon.png", "Cinnabar", presentation)
+                showimage("cinnabon.png", "Cinnabar", presentation, 0.8)
+            if "History_And_Usage_3" in text[0]:
+                showimage("qinshihuangdi.png", "Mercury #1 Fan 210 BC", presentation, 0.825)
+            if "History_And_Usage_4" in text[0]:
+                showimage("doctorhealth.png", "Supposed \"Smart Guy\"", presentation, 0.875)
         else:
             inarticle = False
             hideimage()
