@@ -1,3 +1,5 @@
+from curses import window
+
 import pygame
 import math
 import time
@@ -149,8 +151,8 @@ def showimage(imagetoshow, txt, window, y):
     guh.place(relx=0.5, rely=((((thething.winfo_y() + thething.winfo_height()) / window.winfo_height()) + 0.95) / 2), anchor="center")
 
     caption = tkinter.Label(window, text=f"{txt}")
+    caption.config(fg="white", bg="black", font=("Consolas", 12), wraplength=175)
     caption.place(relx=0.5, rely=(guh.winfo_y() / window.winfo_height()) + 0.36, anchor="n")
-    caption.config(fg="white", bg="black", font=("Consolas", 12), wraplength=guh.winfo_width())
 
 def hideimage():
     global guh, caption
@@ -242,7 +244,7 @@ def maneuver(key):
                 "History_And_Usage_4 — Surprisingly, toxic metal with rocks in it is not actually a delicious potion and the emperor was killed by ingesting the mixture. It turns out you're not supposed to drink mercury. At least, that's what doctors say. And what do they know? Things? Yes?",
                 "History_And_Usage_5 — Chrysopoeia is the alchemical transmutation of yucky metals like iron into cool metals like gold. Such a transformation was the goal of many alchemists.",
                 "History_And_Usage_6 — Alchemists commonly believed that mercury was the material from which all other metals originated and that, by altering the amount and quality of sulfur that a sample of it contained, any metal could be produced.",
-                "History_And_Usage_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar. Vermilion held high value, but it was also toxic.",
+                "History_And_Usage_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar. Vermilion held high value, but it was also toxic. For this reason, it is rarely used in modern times.",
                 "History_And_Usage_9 — Mercury became an extremely important aspect of Spain's economy with the invention of the patio process, a method of extracting silver from ore which utilized mercury.",
                 "History_And_Usage_10 — In 1563, significant mercury deposits were found in Huancavelica, Peru. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone. Countless miners were poisoned as a result of exposure to mercury vapor and were left disabled.",
                 "History_And_Usage_11 — About 200 years later, the primary mine in Huancavelica suddenly collapsed, killing over 100 people. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly.",
@@ -281,7 +283,7 @@ def maneuver(key):
             if "History_And_Usage_7" in text[0]:
                 showimage("lacquerbox.png", "A lacquer box colored with vermilion", presentation, 0.775)
             if "History_And_Usage_9" in text[0]:
-                showimage("patioprocess.png", "The patio process at the Hacienda Nueva de Fresnillo", presentation, 0.8)
+                showimage("patioprocess.png", "Illustration of the patio process", presentation, 0.8)
             if "Miscellaneous_3" in text[0]:
                 showimage("nigel.png", "Thank you Nigel Red", presentation, 0.75)
         else:
