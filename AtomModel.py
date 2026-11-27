@@ -270,19 +270,19 @@ def maneuver(key):
             thething.config(text=f"{text[0]}")
 
             if "Properties_2" in text[0]:
-                showimage("thegoodstuff.png", "Liquid mercury.", presentation, 0.8)
+                showimage("thegoodstuff.png", "Liquid mercury", presentation, 0.8)
             if "Properties_3" in text[0]:
-                showimage("cinnabon.png", "Cinnabar.", presentation, 0.8)
+                showimage("cinnabon.png", "Cinnabar", presentation, 0.8)
             if "History_And_Usage_3" in text[0]:
                 showimage("qinshihuangdi.png", "Mercury #1 Fan 210 BC", presentation, 0.825)
             if "History_And_Usage_4" in text[0]:
                 showimage("doctorhealth.png", "Supposed \"Smart Guy\"", presentation, 0.875)
             if "History_And_Usage_6" in text[0]:
-                showimage("symbol.png", "The alchemical symbol for mercury.", presentation, 0.825)
+                showimage("symbol.png", "The alchemical symbol for mercury", presentation, 0.825)
             if "History_And_Usage_7" in text[0]:
-                showimage("lacquerbox.png", "A lacquer box colored with vermilion.", presentation, 0.775)
+                showimage("lacquerbox.png", "A lacquer box colored with vermilion", presentation, 0.775)
             if "History_And_Usage_9" in text[0]:
-                showimage("patioprocess.png", "The patio process at the Hacienda Nueva de Fresnillo.", presentation, 0.8)
+                showimage("patioprocess.png", "The patio process at the Hacienda Nueva de Fresnillo", presentation, 0.8)
             if "Miscellaneous_3" in text[0]:
                 showimage("nigel.png", "Thank you Nigel Red", presentation, 0.75)
         else:
