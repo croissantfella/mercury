@@ -246,7 +246,7 @@ def maneuver(key):
                 "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics.",
                 "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics. (lie)",
                 "History_And_Usage_9 — Mercury became an extremely important aspect of Spain's economy with the invention of the patio process, a method of extracting silver from ore which utilized mercury.",
-                "History_And_Usage_10 — Mercury deposits were found in Huancavelica, Peru in 1563. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone. Countless miners were poisoned due to mercury vapor exposure and were left disabled.",
+                "History_And_Usage_10 — Mercury deposits were found in Huancavelica, Peru in 1563. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone. Countless miners were poisoned as a result of exposure to mercury vapor and were left disabled.",
                 "History_And_Usage_11 — About 200 years later, the primary mine in Huancavelica suddenly collapsed, killing over 100 people. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly."
             ]
 
