@@ -149,8 +149,8 @@ def showimage(imagetoshow, txt, window, y):
     guh.place(relx=0.5, rely=y, anchor="s")
 
     caption = tkinter.Label(window, text=f"{txt}")
-    caption.place(relx=0.5, rely=y + 0.025, anchor="n")
-    caption.config(fg="white", bg="black", font=("Consolas", 12))
+    caption.place(relx=0.5, rely=y + 0.01, anchor="n")
+    caption.config(fg="white", bg="black", font=("Consolas", 12), wraplength=guh.winfo_width())
 
 def hideimage():
     global guh, caption
@@ -245,20 +245,21 @@ def maneuver(key):
                 "History_And_Usage_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar.",
                 "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics.",
                 "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics. (lie)",
-                "History_And_Usage_9 — Mercury became an extremely important aspect of Spain's economy with the invention of the patio process, a way to extract silver from ore which utilized mercury. Mercury deposits were found in Huancavelica, Peru in 1563. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone. Countless miners were poisoned due to mercury vapor exposure and were left disabled.",
-                "History_And_Usage_10 — About 200 years later, the primary mine in Huancavelica suddenly collapsed, killing over 100 people. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly."
+                "History_And_Usage_9 — Mercury became an extremely important aspect of Spain's economy with the invention of the patio process, a method of extracting silver from ore which utilized mercury.",
+                "History_And_Usage_10 — Mercury deposits were found in Huancavelica, Peru in 1563. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone. Countless miners were poisoned due to mercury vapor exposure and were left disabled.",
+                "History_And_Usage_11 — About 200 years later, the primary mine in Huancavelica suddenly collapsed, killing over 100 people. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly."
             ]
 
         if article == miscellaneous:
             text = [
                 "Miscellaneous_1 — The symbol for mercury on the periodic table is Hg. This comes from mercury's Latin name, hydrargyrum, which translates to \"water-silver.\" Real creative, guys.", 
                 "Miscellaneous_2 — Hat makers in the 18th century often used mercuric nitrate to separate animal furs from the pelt. Due to the toxicity of mercuric nitrate, many hat makers contracted mercury poisoning. This led to the creation of the phrase \"mad as a hatter.\" I don't need to put a joke here because that's just kinda funny.", 
-                "Miscellaneous_3 — Mercury is about 14 times denser than water. This means that elements such as lead can float on its surface. I know this because of NileRed."
+                "Miscellaneous_3 — Mercury is about 14 times denser than water, so even heavy elements like lead can float on its surface. I know this because of NileRed."
             ]
 
         if article == thescary:
             text = ["The_Scary_1 — jeff the killar"]
-            showimage("jeffthekillar.png", "jeff the uhh jeff the duhh", presentation, 0.7)
+            showimage("jeffthekillar.png", "thats so scary idk if we can show that can we show that idk", presentation, 0.7)
 
         thething.config(text=f"{text[0]}")
 
@@ -280,6 +281,10 @@ def maneuver(key):
                 showimage("symbol.png", "The alchemical symbol for mercury", presentation, 0.825)
             if "History_And_Usage_7" in text[0]:
                 showimage("lacquerbox.png", "A lacquer box colored with vermilion", presentation, 0.775)
+            if "History_And_Usage_9" in text[0]:
+                showimage("patioprocess.png", "The patio process at the Hacienda Nueva de Fresnillo", presentation, 0.8)
+            if "Miscellaneous_3" in text[0]:
+                showimage("nigel.png", "Thank you Nigel Red", presentation, 0.75)
         else:
             inarticle = False
             hideimage()
