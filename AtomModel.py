@@ -231,7 +231,7 @@ def maneuver(key):
             text = [
                 "Properties_1 — Mercury, also known as quicksilver, is atomic number 80 on the periodic table. It is a transition metal in the 12th group and the 6th period. It has 80 electrons, 2 valence electrons, and 6 electron shells. Mercury is considered a heavy metal, having an atomic mass of 200.59 amu. Mercury has a melting point of -38.83°C (-37.89°F) and a boiling point of 356.73°C (674.11°F). Exposure to the element is toxic to humans.", 
                 "Properties_2 — Mercury is the only metal that is a liquid at standard temperature and pressure. The element is reflectant with silvery coloration.", 
-                "Properties_3 — Mercury's in nature is most commonly found in cinnabar (mercuric sulfide). Hg-202, the isotope displayed in the model, is mercury's most common isotope."
+                "Properties_3 — Mercury in nature is most commonly found in cinnabar (mercuric sulfide). Hg-202, the isotope displayed in the model, is mercury's most common isotope."
             ]
 
         if article == historyandusage:
