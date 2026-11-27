@@ -244,12 +244,13 @@ def maneuver(key):
                 "History_And_Usage_6 — Alchemists commonly believed that mercury was the material from which all other metals originated and that, by altering the amount and quality of sulfur that a sample of it contained, any metal could be produced.",
                 "History_And_Usage_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar.",
                 "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics.",
-                "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics. (lie)"
+                "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics. (lie)",
+                "History_And_Usage_9 — "
             ]
 
         if article == miscellaneous:
             text = [
-                "Miscellaneous_1 —  The symbol for mercury on the periodic table is Hg. This comes from mercury's Latin name, hydrargyrum, which translates to \"water-silver.\" Real creative, guys.", 
+                "Miscellaneous_1 — The symbol for mercury on the periodic table is Hg. This comes from mercury's Latin name, hydrargyrum, which translates to \"water-silver.\" Real creative, guys.", 
                 "Miscellaneous_2 — Hat makers in the 18th century often used mercuric nitrate to separate animal furs from the pelt. Due to the toxicity of mercuric nitrate, many hat makers contracted mercury poisoning. This led to the creation of the phrase \"mad as a hatter.\" I don't need to put a joke here because that's just kinda funny.", 
                 "Miscellaneous_3 — Mercury is about 14 times denser than water. This means that elements such as lead can float on its surface. I know this because a NileRed video about this exact topic came up while I was researching mercury."
             ]
