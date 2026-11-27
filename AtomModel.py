@@ -246,7 +246,7 @@ def maneuver(key):
                 "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics.",
                 "History_And_Usage_8 — Vermilion was very valuable, but it was also toxic. This means that nothing bad ever happened to the ancient Greeks, Romans and Egyptians that used the pigment in ointments and cosmetics. (lie)",
                 "History_And_Usage_9 — Mercury became an extremely important aspect of Spain's economy with the invention of the patio process, a method of extracting silver from ore which utilized mercury.",
-                "History_And_Usage_10 — Mercury deposits were found in Huancavelica, Peru in 1563. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone. Countless miners were poisoned as a result of exposure to mercury vapor and were left disabled.",
+                "History_And_Usage_10 — In 1563, significant mercury deposits were found in Huancavelica, Peru. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone. Countless miners were poisoned as a result of exposure to mercury vapor and were left disabled.",
                 "History_And_Usage_11 — About 200 years later, the primary mine in Huancavelica suddenly collapsed, killing over 100 people. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly."
             ]
 
@@ -259,7 +259,7 @@ def maneuver(key):
 
         if article == thescary:
             text = ["The_Scary_1 — jeff the killar"]
-            showimage("jeffthekillar.png", "thats so scary idk if we can show that can we show that idk", presentation, 0.7)
+            showimage("jeffthekillar.png", "thats really scary idk if we can show that can we show that idk this may be crossing a line i really dont know if we can show that", presentation, 0.7)
 
         thething.config(text=f"{text[0]}")
 
@@ -270,19 +270,19 @@ def maneuver(key):
             thething.config(text=f"{text[0]}")
 
             if "Properties_2" in text[0]:
-                showimage("thegoodstuff.png", "Liquid mercury", presentation, 0.8)
+                showimage("thegoodstuff.png", "Liquid mercury.", presentation, 0.8)
             if "Properties_3" in text[0]:
-                showimage("cinnabon.png", "Cinnabar", presentation, 0.8)
+                showimage("cinnabon.png", "Cinnabar.", presentation, 0.8)
             if "History_And_Usage_3" in text[0]:
                 showimage("qinshihuangdi.png", "Mercury #1 Fan 210 BC", presentation, 0.825)
             if "History_And_Usage_4" in text[0]:
                 showimage("doctorhealth.png", "Supposed \"Smart Guy\"", presentation, 0.875)
             if "History_And_Usage_6" in text[0]:
-                showimage("symbol.png", "The alchemical symbol for mercury", presentation, 0.825)
+                showimage("symbol.png", "The alchemical symbol for mercury.", presentation, 0.825)
             if "History_And_Usage_7" in text[0]:
-                showimage("lacquerbox.png", "A lacquer box colored with vermilion", presentation, 0.775)
+                showimage("lacquerbox.png", "A lacquer box colored with vermilion.", presentation, 0.775)
             if "History_And_Usage_9" in text[0]:
-                showimage("patioprocess.png", "The patio process at the Hacienda Nueva de Fresnillo", presentation, 0.8)
+                showimage("patioprocess.png", "The patio process at the Hacienda Nueva de Fresnillo.", presentation, 0.8)
             if "Miscellaneous_3" in text[0]:
                 showimage("nigel.png", "Thank you Nigel Red", presentation, 0.75)
         else:
