@@ -3,11 +3,22 @@ import math
 import time
 import random
 import tkinter
+import sys
 import os
 from pynput import keyboard
 from pathlib import Path
 
 start = time.perf_counter()
+
+# ---------------path helper---------------
+
+def resourcepath(relativepath):
+    try:
+        basepath = sys._MEIPASS
+    except Exception:
+        basepath = os.path.dirname(os.path.abspath(__file__))
+
+    return os.path.join(basepath, relativepath)
 
 # ---------------atom model---------------
 
@@ -264,7 +275,7 @@ def maneuver(key):
 
         if article == thescary:
             text = ["The_Scary_1 — go to.... bed...."]
-            showimage("jeffthekillar.png", "jeff the kill jeff the kill guy", presentation)
+            showimage(resourcepath("Assets/jeffthekillar.png"), "jeff the kill jeff the kill guy", presentation)
 
         thething.config(text=f"{text[0]}")
 
@@ -275,25 +286,25 @@ def maneuver(key):
             thething.config(text=f"{text[0]}")
 
             if "Properties_2" in text[0]:
-                showimage("thegoodstuff.png", "Liquid mercury", presentation)
+                showimage(resourcepath("Assets/thegoodstuff.png"), "Liquid mercury", presentation)
             if "Properties_3" in text[0]:
-                showimage("cinnabon.png", "Cinnabar", presentation)
+                showimage(resourcepath("Assets/cinnabon.png"), "Cinnabar", presentation)
             if "History_And_Usage_3" in text[0]:
-                showimage("qinshihuangdi.png", "Mercury #1 Fan 210 BC", presentation)
+                showimage(resourcepath("Assets/qinshihuangdi.png"), "Mercury #1 Fan 210 BC", presentation)
             if "History_And_Usage_4" in text[0]:
-                showimage("doctorhealth.png", "Supposed \"Smart Guy\"", presentation)
+                showimage(resourcepath("Assets/doctorhealth.png"), "Supposed \"Smart Guy\"", presentation)
             if "History_And_Usage_6" in text[0]:
-                showimage("symbol.png", "The alchemical symbol for mercury", presentation)
+                showimage(resourcepath("Assets/symbol.png"), "The alchemical symbol for mercury", presentation)
             if "History_And_Usage_7" in text[0]:
-                showimage("lacquerbox.png", "A lacquer box colored with vermilion", presentation)
+                showimage(resourcepath("Assets/lacquerbox.png"), "A lacquer box colored with vermilion", presentation)
             if "History_And_Usage_9" in text[0]:
-                showimage("patioprocess.png", "Illustration of the patio process", presentation)
+                showimage(resourcepath("Assets/patioprocess.png"), "Illustration of the patio process", presentation)
             if "History_And_Usage_10" in text[0]:
-                showimage("mine.png", "A mine in Huancavelica", presentation)
+                showimage(resourcepath("Assets/mine.png"), "A mine in Huancavelica", presentation)
             if "History_And_Usage_14" in text[0]:
-                showimage("tryathome.png", "Try this at home, kids!", presentation)
+                showimage(resourcepath("Assets/tryathome.png"), "Try this at home, kids!", presentation)
             if "Miscellaneous_3" in text[0]:
-                showimage("nigel.png", "Thank you Nigel Red", presentation)
+                showimage(resourcepath("Assets/nigel.png"), "Thank you Nigel Red", presentation)
         else:
             inarticle = False
             hideimage()
