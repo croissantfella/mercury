@@ -137,7 +137,7 @@ MassNumber.config(fg="white", bg="black", font=("Consolas", 25))
 guh = None
 caption = None
 
-def showimage(imagetoshow, txt, window, y):
+def showimage(imagetoshow, txt, window):
     global guh, caption
 
     hideimage()
@@ -240,7 +240,7 @@ def maneuver(key):
 
         if article == historyandusage:
             text = [
-                "History_And_Usage_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, mercury has been used in technology, medicine, alchemy, and several other fields. However, as mercury's toxicity became more apparent, its usage became less common.", 
+                "History_And_Usage_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, mercury has been used in technology, medicine, alchemy, and several other fields.", 
                 "History_And_Usage_2 — In ancient China, mercury was used for medicinal purposes and was not only thought to have general health benefits, but also to prolong life.",
                 "History_And_Usage_3 — One of the most well known examples of mercury's medicinal use was when the first emperor of China, Qin Shi Huang Di, was administered a mixture of mercury and powdered jade intended as an elixir of immortality.",
                 "History_And_Usage_4 — Surprisingly, toxic metal with rocks in it is not actually a delicious potion and the emperor was killed by ingesting the mixture. It turns out you're not supposed to drink mercury. At least, that's what doctors say. And what do they know? Things? Yes?",
@@ -249,15 +249,17 @@ def maneuver(key):
                 "History_And_Usage_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar. Vermilion held high value, but it was also toxic. For this reason, it is rarely used in modern times.",
                 "History_And_Usage_9 — Mercury became an extremely important aspect of Spain's economy with the invention of the patio process, a method of extracting silver from ore which utilized mercury.",
                 "History_And_Usage_10 — Significant mercury deposits were eventually discovered in Huancavelica, Peru. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone.",
-                "History_And_Usage_11 — Extensive mining without protective equipment resulted in countless miners experiencing mercury poisoning. As a result, many miners were left disabled. About 200 years after the discovery of the mercury deposits, the primary mine in Huancavelica suddenly collapsed, killing over 100 people. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly.",
-                "History_And_Usage_12 — "
+                "History_And_Usage_11 — Extensive mining without protective equipment resulted in countless miners experiencing mercury poisoning. As a result, many miners were left disabled. About 200 years after the discovery of the mercury deposits, the primary mine in Huancavelica suddenly collapsed, causing over 100 deaths. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly.",
+                "History_And_Usage_12 — As mercury's toxicity became more evident throughout history and as a result of other determinants, the element's usage became less common and methods of its acquisition became more regulated.",
+                "History_And_Usage_13 — Mercury has been applied in circuitry with mercury switches and relays, in measuring devices (specifically thermometers), and other common applications. Such applications have become mostly obsolete as mercury's usage in consumer products is largely restricted and more modern methods replace the ones for which mercury was required.",
+                "History_And_Usage_14 — Mercury's modern utilization is limited mostly to industrial and laboratory settings, where it is used in specialized processes. Another common usage is for this guy from 2015 to put his hand in it. Good going, guy."
             ]
 
         if article == miscellaneous:
             text = [
                 "Miscellaneous_1 — The symbol for mercury on the periodic table is Hg. This comes from mercury's Latin name, hydrargyrum, which translates to \"water-silver.\" Real creative, guys.", 
                 "Miscellaneous_2 — Hat makers in the 18th century often used mercuric nitrate to separate animal furs from the pelt. Due to the toxicity of mercuric nitrate, many hat makers experienced mercury poisoning. This led to the creation of the phrase \"mad as a hatter.\" I don't need to put a joke here because that's just kinda funny.", 
-                "Miscellaneous_3 — Mercury is about 14 times denser than water, so even heavy elements like lead can float on its surface. I know this because of NileRed."
+                "Miscellaneous_3 — Mercury is about 14 times denser than water, so even heavy elements like lead can float on its surface. I know this thanks to NileRed."
             ]
 
         if article == thescary:
@@ -273,23 +275,25 @@ def maneuver(key):
             thething.config(text=f"{text[0]}")
 
             if "Properties_2" in text[0]:
-                showimage("thegoodstuff.png", "Liquid mercury", presentation, 0.775)
+                showimage("thegoodstuff.png", "Liquid mercury", presentation)
             if "Properties_3" in text[0]:
-                showimage("cinnabon.png", "Cinnabar", presentation, 0.775)
+                showimage("cinnabon.png", "Cinnabar", presentation)
             if "History_And_Usage_3" in text[0]:
-                showimage("qinshihuangdi.png", "Mercury #1 Fan 210 BC", presentation, 0.825)
+                showimage("qinshihuangdi.png", "Mercury #1 Fan 210 BC", presentation)
             if "History_And_Usage_4" in text[0]:
-                showimage("doctorhealth.png", "Supposed \"Smart Guy\"", presentation, 0.875)
+                showimage("doctorhealth.png", "Supposed \"Smart Guy\"", presentation)
             if "History_And_Usage_6" in text[0]:
-                showimage("symbol.png", "The alchemical symbol for mercury", presentation, 0.825)
+                showimage("symbol.png", "The alchemical symbol for mercury", presentation)
             if "History_And_Usage_7" in text[0]:
-                showimage("lacquerbox.png", "A lacquer box colored with vermilion", presentation, 0.775)
+                showimage("lacquerbox.png", "A lacquer box colored with vermilion", presentation)
             if "History_And_Usage_9" in text[0]:
-                showimage("patioprocess.png", "Illustration of the patio process", presentation, 0.8)
+                showimage("patioprocess.png", "Illustration of the patio process", presentation)
             if "History_And_Usage_10" in text[0]:
-                showimage("mine.png", "A mine in Huancavelica", presentation, 0.8)
+                showimage("mine.png", "A mine in Huancavelica", presentation)
+            if "History_And_Usage_14" in text[0]:
+                showimage("tryathome.png", "Try this at home, kids!", presentation)
             if "Miscellaneous_3" in text[0]:
-                showimage("nigel.png", "Thank you Nigel Red", presentation, 0.75)
+                showimage("nigel.png", "Thank you Nigel Red", presentation)
         else:
             inarticle = False
             hideimage()
