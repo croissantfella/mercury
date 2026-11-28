@@ -146,12 +146,14 @@ def showimage(imagetoshow, txt, window, y):
 
     img = tkinter.PhotoImage(file=Path(__file__).parent / "Assets" / imagetoshow).subsample(3, 3)
 
-    guh = tkinter.Label(window, image=img)
-    guh.image = img
-    guh.place(relx=0.5, rely=((((thething.winfo_y() + thething.winfo_height()) / window.winfo_height()) + 0.95) / 2), anchor="center")
-
     caption = tkinter.Label(window, text=f"{txt}")
     caption.config(fg="white", bg="black", font=("Consolas", 12), wraplength=175)
+    caption.place(relx=0, rely=0, anchor="n")
+
+    guh = tkinter.Label(window, image=img)
+    guh.image = img
+    guh.place(relx=0.5, rely=((((thething.winfo_y() + thething.winfo_height()) / window.winfo_height()) + 1) / 2) - ((caption.winfo_height() / window.winfo_height()) / 2), anchor="center")
+
     caption.place(relx=0.5, rely=(guh.winfo_y() / window.winfo_height()) + 0.36, anchor="n")
 
 def hideimage():
