@@ -264,7 +264,7 @@ def maneuver(key):
 
         if article == thescary:
             text = ["The_Scary_1 — go to.... bed...."]
-            showimage("jeffthekillar.png", "jeff the kill jeff the kill guy", presentation, 0.7)
+            showimage("jeffthekillar.png", "jeff the kill jeff the kill guy", presentation)
 
         thething.config(text=f"{text[0]}")
 
