@@ -250,15 +250,15 @@ def maneuver(key):
                 "History_And_Usage_6 — Alchemists commonly believed that mercury was the material from which all other metals originated and that, by altering the amount and quality of sulfur that a sample of it contained, any metal could be produced.",
                 "History_And_Usage_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar. Vermilion held high value, but it was also toxic. For this reason, it is rarely used in modern times.",
                 "History_And_Usage_9 — Mercury became an extremely important aspect of Spain's economy with the invention of the patio process, a method of extracting silver from ore which utilized mercury.",
-                "History_And_Usage_10 — In 1563, significant mercury deposits were found in Huancavelica, Peru. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone. Countless miners were poisoned as a result of exposure to mercury vapor and were left disabled.",
-                "History_And_Usage_11 — About 200 years later, the primary mine in Huancavelica suddenly collapsed, killing over 100 people. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly.",
+                "History_And_Usage_10 — Significant mercury deposits were eventually discovered in Huancavelica, Peru. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone.",
+                "History_And_Usage_11 — Extensive mining without protective equipment resulted in countless miners experiencing mercury poisoning. As a result, many miners were left disabled. About 200 years after the discovery of the mercury deposits, the primary mine in Huancavelica suddenly collapsed, killing over 100 people. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly.",
                 "History_And_Usage_12 — "
             ]
 
         if article == miscellaneous:
             text = [
                 "Miscellaneous_1 — The symbol for mercury on the periodic table is Hg. This comes from mercury's Latin name, hydrargyrum, which translates to \"water-silver.\" Real creative, guys.", 
-                "Miscellaneous_2 — Hat makers in the 18th century often used mercuric nitrate to separate animal furs from the pelt. Due to the toxicity of mercuric nitrate, many hat makers contracted mercury poisoning. This led to the creation of the phrase \"mad as a hatter.\" I don't need to put a joke here because that's just kinda funny.", 
+                "Miscellaneous_2 — Hat makers in the 18th century often used mercuric nitrate to separate animal furs from the pelt. Due to the toxicity of mercuric nitrate, many hat makers experienced mercury poisoning. This led to the creation of the phrase \"mad as a hatter.\" I don't need to put a joke here because that's just kinda funny.", 
                 "Miscellaneous_3 — Mercury is about 14 times denser than water, so even heavy elements like lead can float on its surface. I know this because of NileRed."
             ]
 
@@ -288,6 +288,8 @@ def maneuver(key):
                 showimage("lacquerbox.png", "A lacquer box colored with vermilion", presentation, 0.775)
             if "History_And_Usage_9" in text[0]:
                 showimage("patioprocess.png", "Illustration of the patio process", presentation, 0.8)
+            if "History_And_Usage_10" in text[0]:
+                showimage("mine.png", "A mine in Huancavelica", presentation, 0.8)
             if "Miscellaneous_3" in text[0]:
                 showimage("nigel.png", "Thank you Nigel Red", presentation, 0.75)
         else:
