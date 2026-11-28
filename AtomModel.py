@@ -1,5 +1,3 @@
-from curses import window
-
 import pygame
 import math
 import time
