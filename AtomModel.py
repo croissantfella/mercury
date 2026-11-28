@@ -242,7 +242,7 @@ def maneuver(key):
 
         if article == historyandusage:
             text = [
-                "History_And_Usage_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, mercury has been used in technology, medicine, alchemy, and several other fields. However, as mercury's toxicity became more apparent and we learned that not everything is meant to go in your mouth, its usage became less common.", 
+                "History_And_Usage_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, mercury has been used in technology, medicine, alchemy, and several other fields. However, as mercury's toxicity became more apparent, its usage became less common.", 
                 "History_And_Usage_2 — In ancient China, mercury was used for medicinal purposes and was not only thought to have general health benefits, but also to prolong life.",
                 "History_And_Usage_3 — One of the most well known examples of mercury's medicinal use was when the first emperor of China, Qin Shi Huang Di, was administered a mixture of mercury and powdered jade intended as an elixir of immortality.",
                 "History_And_Usage_4 — Surprisingly, toxic metal with rocks in it is not actually a delicious potion and the emperor was killed by ingesting the mixture. It turns out you're not supposed to drink mercury. At least, that's what doctors say. And what do they know? Things? Yes?",
