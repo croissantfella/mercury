@@ -252,7 +252,7 @@ def maneuver(key):
                 "History_And_Usage_11 — Extensive mining without protective equipment resulted in countless miners experiencing mercury poisoning. As a result, many miners were left disabled. About 200 years after the discovery of the mercury deposits, the primary mine in Huancavelica suddenly collapsed, causing over 100 deaths. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly.",
                 "History_And_Usage_12 — As mercury's toxicity became more evident throughout history and as a result of other determinants, the element's usage became less common and methods of its acquisition became more regulated.",
                 "History_And_Usage_13 — Mercury has been applied in circuitry with mercury switches and relays, in measuring devices (specifically thermometers), and other common applications. Such applications have become mostly obsolete as mercury's usage in consumer products is largely restricted and more modern methods replace the ones for which mercury was required.",
-                "History_And_Usage_14 — Mercury's modern utilization is limited mostly to industrial and laboratory settings, where it is used in specialized processes. Another common usage is for this guy from 2015 to put his hand in it. Good going, guy."
+                "History_And_Usage_14 — Mercury's modern utilization is limited mostly to industrial and laboratory settings, where it is used in specialized processes. Another common usage is for this guy from 2015 to put his hand in it. Good going, bud."
             ]
 
         if article == miscellaneous:
