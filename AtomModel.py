@@ -164,6 +164,8 @@ def showimage(imagetoshow, txt, window):
     guh.place(relx=0.5, rely=((((thething.winfo_y() + thething.winfo_height()) / window.winfo_height()) + 1) / 2) - ((caption.winfo_height() / window.winfo_height()) / 2), anchor="center")
 
     caption.place_forget()
+    
+    time.sleep(0)
 
     caption.place(relx=0.5, rely=(guh.winfo_y() / window.winfo_height()) + 0.36, anchor="n")
 
