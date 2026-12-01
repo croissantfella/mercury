@@ -9,6 +9,7 @@ from pynput import keyboard
 from pathlib import Path
 
 start = time.perf_counter()
+pupiloffsetx, pupiloffsety = 0, 0
 
 # ---------------path helper---------------
 
@@ -54,7 +55,6 @@ for i in range(202):
 random.shuffle(particles)
 
 def loop():
-
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
@@ -115,6 +115,15 @@ def loop():
     
         pygame.draw.circle(screen, (125, 175, 255), (electron.x, electron.y), 2.5)
 
+    pygame.draw.circle(screen, (255, 255, 255), (375 + (math.cos(time.perf_counter() - start) * -5), 250 + (math.sin(time.perf_counter() - start) * 10)), 11)
+
+    global pupiloffsetx, pupiloffsety
+
+    if random.randint(1, 200) == 1:
+        pupiloffsetx, pupiloffsety = random.randint(-3, 3), random.randint(-3, 3)
+
+    pygame.draw.circle(screen, (0, 0, 0), (pupiloffsetx + 375 + (math.cos(time.perf_counter() - start) * -5), pupiloffsety + 250 + (math.sin(time.perf_counter() - start) * 10)), 7)
+
     pygame.display.flip()
 
     model.after(10, loop)
@@ -164,7 +173,7 @@ def showimage(imagetoshow, txt, window):
     guh.place(relx=0.5, rely=((((thething.winfo_y() + thething.winfo_height()) / window.winfo_height()) + 1) / 2) - ((caption.winfo_height() / window.winfo_height()) / 2), anchor="center")
 
     caption.place_forget()
-    
+
     time.sleep(0)
 
     caption.place(relx=0.5, rely=(guh.winfo_y() / window.winfo_height()) + 0.36, anchor="n")
@@ -192,26 +201,30 @@ properties = tkinter.Label(presentation, text=f"Properties")
 properties.place(relx=0, rely=0, anchor="nw")
 properties.config(fg="white", bg="black", font=("Consolas", 15))
 
-historyandusage = tkinter.Label(presentation, text=f"History_And_Usage")
-historyandusage.place(relx=0, rely=0.05, anchor="nw")
-historyandusage.config(fg="white", bg="black", font=("Consolas", 15))
+history = tkinter.Label(presentation, text=f"History")
+history.place(relx=0, rely=0.05, anchor="nw")
+history.config(fg="white", bg="black", font=("Consolas", 15))
+
+modernutility = tkinter.Label(presentation, text=f"Modern_Utility")
+modernutility.place(relx=0, rely=0.1, anchor="nw")
+modernutility.config(fg="white", bg="black", font=("Consolas", 15))
 
 miscellaneous = tkinter.Label(presentation, text=f"Miscellaneous")
-miscellaneous.place(relx=0, rely=0.1, anchor="nw")
+miscellaneous.place(relx=0, rely=0.15, anchor="nw")
 miscellaneous.config(fg="white", bg="black", font=("Consolas", 15))
 
 thescary = tkinter.Label(presentation, text=f"The_Scary")
-thescary.place(relx=0, rely=0.15, anchor="nw")
+thescary.place(relx=0, rely=0.2, anchor="nw")
 thescary.config(fg="white", bg="black", font=("Consolas", 15))
 
 pointer = tkinter.Label(presentation, text=f"<")
-pointer.place(relx=0.625, rely=0, anchor="ne")
+pointer.place(relx=0.5, rely=0, anchor="ne")
 pointer.config(fg="white", bg="black", font=("Consolas", 15))
 
 thething = tkinter.Label(presentation)
 forward = tkinter.Label(presentation)
 
-articles = [properties, historyandusage, miscellaneous, thescary]
+articles = [properties, history, modernutility, miscellaneous, thescary]
 article = articles[0]
 
 inarticle = False
@@ -228,7 +241,7 @@ def maneuver(key):
         if index < len(articles) - 1:
             article = articles[index + 1]
 
-    pointer.place(relx=0.625, rely=article.winfo_y() / presentation.winfo_height(), anchor="ne")
+    pointer.place(relx=0.5, rely=article.winfo_y() / presentation.winfo_height(), anchor="ne")
 
     if key == keyboard.Key.enter and not inarticle:
         inarticle = True
@@ -251,7 +264,7 @@ def maneuver(key):
                 "Properties_3 — Mercury in nature is most commonly found in cinnabar (mercuric sulfide). Hg-202, the isotope displayed in the model, is mercury's most common isotope."
             ]
 
-        if article == historyandusage:
+        if article == history:
             text = [
                 "History_And_Usage_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, mercury has been used in technology, medicine, alchemy, and several other fields.", 
                 "History_And_Usage_2 — In ancient China, mercury was used for medicinal purposes and was not only thought to have general health benefits, but also to prolong life.",
@@ -267,6 +280,9 @@ def maneuver(key):
                 "History_And_Usage_13 — Mercury has been applied in circuitry with mercury switches and relays, in measuring devices (specifically thermometers), and other common applications. Such applications have become mostly obsolete as mercury's usage in consumer products is largely restricted and more modern methods replace the ones for which mercury was required.",
                 "History_And_Usage_14 — Mercury's modern utilization is limited mostly to industrial and laboratory settings, where it is used in specialized processes. Another common usage is for this guy from 2015 to put his hand in it. Good going, bud."
             ]
+
+        if article == modernutility:
+            text = ["Modern_Utility_1 — "]
 
         if article == miscellaneous:
             text = [
