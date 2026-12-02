@@ -8,6 +8,7 @@ import os
 from pynput import keyboard
 from pathlib import Path
 
+pygame.mixer.init()
 start = time.perf_counter()
 pupiloffsetx, pupiloffsety = 0, 0
 
@@ -24,7 +25,7 @@ def resourcepath(relativepath):
 # ---------------atom model---------------
 
 model = tkinter.Tk()
-model.title("hey look its Hg-202")
+model.title("Hg-202")
 model.geometry(f"750x500+{int(model.winfo_screenwidth() / 2 - 375)}+{int(model.winfo_screenheight() / 2 - 250)}")
 model.config(bg="black")
 model.resizable(False, False)
@@ -266,28 +267,28 @@ def maneuver(key):
 
         if article == history:
             text = [
-                "History_And_Usage_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, mercury has been used in technology, medicine, alchemy, and several other fields.", 
-                "History_And_Usage_2 — In ancient China, mercury was used for medicinal purposes and was not only thought to have general health benefits, but also to prolong life.",
-                "History_And_Usage_3 — One of the most well known examples of mercury's medicinal use was when the first emperor of China, Qin Shi Huang Di, was administered a mixture of mercury and powdered jade intended as an elixir of immortality.",
-                "History_And_Usage_4 — Surprisingly, toxic metal with rocks in it is not actually a delicious potion and the emperor was killed by ingesting the mixture. It turns out you're not supposed to drink mercury. At least, that's what doctors say. And what do they know? Things? Yes?",
-                "History_And_Usage_5 — Chrysopoeia is the alchemical transmutation of yucky metals like iron into cool metals like gold. Such a transformation was the goal of many alchemists.",
-                "History_And_Usage_6 — Alchemists commonly believed that mercury was the material from which all other metals originated and that, by altering the amount and quality of sulfur that a sample of it contained, any metal could be produced.",
-                "History_And_Usage_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar. Vermilion held high value, but it was also toxic. For this reason, it is rarely used in modern times.",
-                "History_And_Usage_9 — Mercury became an extremely important aspect of Spain's economy with the invention of the patio process, a method of extracting silver from ore which utilized mercury.",
-                "History_And_Usage_10 — Significant mercury deposits were eventually discovered in Huancavelica, Peru. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone.",
-                "History_And_Usage_11 — Extensive mining without protective equipment resulted in countless miners experiencing mercury poisoning. As a result, many miners were left disabled. About 200 years after the discovery of the mercury deposits, the primary mine in Huancavelica suddenly collapsed, causing over 100 deaths. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly.",
-                "History_And_Usage_12 — As mercury's toxicity became more evident throughout history and as a result of other determinants, the element's usage became less common and methods of its acquisition became more regulated.",
-                "History_And_Usage_13 — Mercury has been applied in circuitry with mercury switches and relays, in measuring devices (specifically thermometers), and other common applications. Such applications have become mostly obsolete as mercury's usage in consumer products is largely restricted and more modern methods replace the ones for which mercury was required.",
-                "History_And_Usage_14 — Mercury's modern utilization is limited mostly to industrial and laboratory settings, where it is used in specialized processes. Another common usage is for this guy from 2015 to put his hand in it. Good going, bud."
+                "History_1 — Cinnabar, the most common source of mercury, has been used by humans since the Neolithic Age. Over the course of history, mercury has been used in technology, medicine, alchemy, and several other fields.", 
+                "History_2 — In ancient China, mercury was used for medicinal purposes and was not only thought to have general health benefits, but also to prolong life.",
+                "History_3 — One of the most well known examples of mercury's medicinal use in China was when Qin Shi Huang Di, the first emperor of China, was administered a mixture of mercury and powdered jade intended as an elixir of immortality which is suspected to have caused his death.",
+                "History_4 — Surprisingly, toxic metal with rocks in it is not actually a delicious potion. At least, that's what doctors say. And what do they know? Things? Yes?",
+                "History_5 — Chrysopoeia is the alchemical transmutation of base metals such as iron or lead into gold. Such a transformation was the goal of many alchemists.",
+                "History_6 — Alchemists commonly believed that mercury was the material from which all other metals originated and that, by altering the amount and quality of sulfur that a sample of it contained, any metal could be produced.",
+                "History_7 — Although they were unsuccessful in creating gold, alchemists were able to create vermilion, a pigment which is basically powdered cinnabar. Vermilion held high value, but it was also toxic. For this reason, it is rarely used in modern times.",
+                "History_9 — Mercury became an extremely important aspect of Spain's economy with the invention of the patio process, a method of extracting silver from ore which utilized mercury.",
+                "History_10 — Significant mercury deposits were eventually discovered in Huancavelica, Peru. Over the course of three centuries, 100,000 tons of mercury were mined in Huancavelica alone.",
+                "History_11 — Extensive mining without protective equipment resulted in countless miners experiencing mercury poisoning. As a result, many miners were left disabled. About 200 years after the discovery of the mercury deposits, the primary mine in Huancavelica suddenly collapsed, causing over 100 deaths. This event, in combination with several other factors, led to Spain's eventual abolishment of the mercury monopoly.",
             ]
 
         if article == modernutility:
-            text = ["Modern_Utility_1 — "]
+            text = ["Modern_Utility_1 — As mercury's toxicity became more evident throughout history and as a result of other determinants, the element's usage became less common and methods of its acquisition became more regulated.",
+                    "Modern_Utility_2 — Mercury has been applied in circuitry with mercury switches and relays, measuring devices, and other common applications. Such applications have become mostly obsolete as mercury's usage in consumer products is largely restricted and more modern methods replace the ones for which mercury was required.",
+                    "Modern_Utility_3 — Mercury's modern utilization is limited mostly to industrial and laboratory settings, where it is used in specialized processes. Another common usage is for this guy to put his hand in it. Now that's fairly awesome."
+                ]
 
         if article == miscellaneous:
             text = [
-                "Miscellaneous_1 — The symbol for mercury on the periodic table is Hg. This comes from mercury's Latin name, hydrargyrum, which translates to \"water-silver.\" Real creative, guys.", 
-                "Miscellaneous_2 — Hat makers in the 18th century often used mercuric nitrate to separate animal furs from the pelt. Due to the toxicity of mercuric nitrate, many hat makers experienced mercury poisoning. This led to the creation of the phrase \"mad as a hatter.\" I don't need to put a joke here because that's just kinda funny.", 
+                "Miscellaneous_1 — The symbol for mercury on the periodic table is Hg. This comes from mercury's Latin name, hydrargyrum, which translates to \"water-silver.\"", 
+                "Miscellaneous_2 — Hat makers in the 18th century often used mercuric nitrate to separate animal furs from the pelt. Due to the toxicity of mercuric nitrate, many hat makers experienced mercury poisoning. This led to the creation of the phrase \"mad as a hatter.\"", 
                 "Miscellaneous_3 — Mercury is about 14 times denser than water, so even heavy elements like lead can float on its surface. I know this thanks to NileRed."
             ]
 
@@ -304,23 +305,27 @@ def maneuver(key):
             thething.config(text=f"{text[0]}")
 
             if "Properties_2" in text[0]:
-                showimage(resourcepath("Assets/thegoodstuff.png"), "Liquid mercury", presentation)
+                showimage(resourcepath("Assets/thegoodstuff.png"), "Liquid mercury.", presentation)
             if "Properties_3" in text[0]:
-                showimage(resourcepath("Assets/cinnabon.png"), "Cinnabar", presentation)
-            if "History_And_Usage_3" in text[0]:
+                showimage(resourcepath("Assets/cinnabon.png"), "Cinnabar.", presentation)
+            if "History_3" in text[0]:
                 showimage(resourcepath("Assets/qinshihuangdi.png"), "Mercury #1 Fan 210 BC", presentation)
-            if "History_And_Usage_4" in text[0]:
+            if "History_4" in text[0]:
                 showimage(resourcepath("Assets/doctorhealth.png"), "Supposed \"Smart Guy\"", presentation)
-            if "History_And_Usage_6" in text[0]:
-                showimage(resourcepath("Assets/symbol.png"), "The alchemical symbol for mercury", presentation)
-            if "History_And_Usage_7" in text[0]:
-                showimage(resourcepath("Assets/lacquerbox.png"), "A lacquer box colored with vermilion", presentation)
-            if "History_And_Usage_9" in text[0]:
-                showimage(resourcepath("Assets/patioprocess.png"), "Illustration of the patio process", presentation)
-            if "History_And_Usage_10" in text[0]:
-                showimage(resourcepath("Assets/mine.png"), "A mine in Huancavelica", presentation)
-            if "History_And_Usage_14" in text[0]:
-                showimage(resourcepath("Assets/tryathome.png"), "Try this at home, kids!", presentation)
+            if "History_6" in text[0]:
+                showimage(resourcepath("Assets/symbol.png"), "The alchemical symbol for mercury.", presentation)
+            if "History_7" in text[0]:
+                showimage(resourcepath("Assets/lacquerbox.png"), "A lacquer box colored with vermilion.", presentation)
+            if "History_9" in text[0]:
+                showimage(resourcepath("Assets/patioprocess.png"), "A painting depicting the patio process.", presentation)
+            if "History_10" in text[0]:
+                showimage(resourcepath("Assets/mine.png"), "A mine in Huancavelica.", presentation)
+            if "Modern_Utility_1" in text[0]:
+                showimage(resourcepath("Assets/capitol.png"), "The United States Capitol.", presentation)
+            if "Modern_Utility_2" in text[0]:
+                showimage(resourcepath("Assets/switch.png"), "A mercury switch.", presentation)
+            if "Modern_Utility_3" in text[0]:
+                showimage(resourcepath("Assets/tryathome.png"), "epicsauce", presentation)
             if "Miscellaneous_3" in text[0]:
                 showimage(resourcepath("Assets/nigel.png"), "Thank you Nigel Red", presentation)
         else:
