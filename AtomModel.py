@@ -9,6 +9,7 @@ from pynput import keyboard
 from pathlib import Path
 
 pygame.mixer.init()
+pygame.font.init()
 start = time.perf_counter()
 pupiloffsetx, pupiloffsety = 0, 0
 
@@ -124,7 +125,7 @@ def loop():
         pupiloffsetx, pupiloffsety = random.randint(-3, 3), random.randint(-3, 3)
 
     pygame.draw.circle(screen, (0, 0, 0), (pupiloffsetx + 375 + (math.cos(time.perf_counter() - start) * -5), pupiloffsety + 250 + (math.sin(time.perf_counter() - start) * 10)), 7)
-
+    
     pygame.display.flip()
 
     model.after(10, loop)
