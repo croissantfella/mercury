@@ -295,9 +295,13 @@ def maneuver(key):
 
         if article == thescary:
             text = ["The_Scary_1 — go to.... bed...."]
-            showimage(resourcepath("Assets/jeffthekillar.png"), "jeff the kill jeff the kill guy", presentation)
 
         thething.config(text=f"{text[0]}")
+
+        if "Modern_Utility_1" in text[0]:
+            showimage(resourcepath("Assets/capitol.png"), "The United States Capitol.", presentation)
+        if "The_Scary_1" in text[0]:
+            showimage(resourcepath("Assets/jeffthekillar.png"), "jeff the kill jeff the kill guy", presentation)
 
     if key == keyboard.Key.right:
         if text[0] != "" and len(text) > 1:
@@ -321,8 +325,6 @@ def maneuver(key):
                 showimage(resourcepath("Assets/patioprocess.png"), "A painting depicting the patio process.", presentation)
             if "History_10" in text[0]:
                 showimage(resourcepath("Assets/mine.png"), "A mine in Huancavelica.", presentation)
-            if "Modern_Utility_1" in text[0]:
-                showimage(resourcepath("Assets/capitol.png"), "The United States Capitol.", presentation)
             if "Modern_Utility_2" in text[0]:
                 showimage(resourcepath("Assets/switch.png"), "A mercury switch.", presentation)
             if "Modern_Utility_3" in text[0]:
