@@ -280,10 +280,11 @@ def maneuver(key):
             ]
 
         if article == modernutility:
-            text = ["Modern_Utility_1 — As mercury's toxicity became more evident throughout history and as a result of other determinants, the element's usage became less common and methods of its acquisition became more regulated.",
-                    "Modern_Utility_2 — Mercury has been applied in circuitry with mercury switches and relays, measuring devices, and other common applications. Such applications have become mostly obsolete as mercury's usage in consumer products is largely restricted and more modern methods replace the ones for which mercury was required.",
-                    "Modern_Utility_3 — Mercury's modern utilization is limited mostly to industrial and laboratory settings, where it is used in specialized processes. Another common usage is for this guy to put his hand in it. Now that's fairly awesome."
-                ]
+            text = [
+                "Modern_Utility_1 — As mercury's toxicity became more evident throughout history and as a result of other determinants, the element's usage became less common and methods of its acquisition became more regulated.",
+                "Modern_Utility_2 — Mercury has been applied in circuitry with mercury switches and relays, measuring devices, and other common applications. Such applications have become mostly obsolete as mercury's usage in consumer products is largely restricted and more modern methods replace the ones for which mercury was required.",
+                "Modern_Utility_3 — Mercury's modern utilization is limited mostly to industrial and laboratory settings, where it is used in specialized processes. Another common usage is for this guy to put his hand in it. Now that's fairly awesome."
+            ]
 
         if article == miscellaneous:
             text = [
